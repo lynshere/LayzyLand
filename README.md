@@ -49,3 +49,5 @@ F: fullscreen
 V: Float
 
 uses regular stuff for window moving and workspaces
+
+new beta tomorrow
