@@ -50,4 +50,4 @@ V: Float
 
 uses regular stuff for window moving and workspaces
 
-new beta tomorrow
+new beta out now!! (its been a month)
