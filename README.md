@@ -14,17 +14,22 @@ clone this repo and put everything it its place
   what to install 
 </h3>
 
+<h4>
 needed
-
+</h4>
 quickshell
 
 hyprlauncher (modify to use something that isn't hyprlauncher)
 
 hyprpaper
 
+hyprlock
+
 kitty (once again, mod)
 
+<h4>
 optional (just things this is defaults to, modify to use something else)
+</h4>
 
 fish (set as shell)
 
