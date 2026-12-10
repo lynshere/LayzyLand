@@ -59,4 +59,7 @@ V: Float
 
 uses regular stuff for window moving and workspaces
 
-new beta out now!! (its been a month)
+current release is 0.3 Ceterosexual 
+
+<img width="220" height="132" alt="image" src="https://github.com/user-attachments/assets/e262dd9f-714c-42f8-afb8-963a586e8cd6" />
+
