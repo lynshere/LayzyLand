@@ -1,6 +1,6 @@
-currently working on the 1.0, check the 1.0 alpha branch for more info
-
-also there wont be more main releases until then, main still uses Waybar and is just very different from the 1.0
+<h1>
+  This is the ALPHA branch
+</h1>
 
 <h1>
   A nice looking and easy to modify hyprland rice using nice pastel colors
