@@ -9,24 +9,36 @@ Item {
     id: musicpopupmediabuttons
 
     anchors.bottom: parent.bottom
-    anchors.bottomMargin: 15
+    anchors.bottomMargin: 13
     anchors.horizontalCenter: parent.horizontalCenter
 
+    scale: loopbuttonmousearea.containsMouse && !Mpris.musicPlaying || shufflebuttonmousearea.containsMouse && !Mpris.musicPlaying ? 0.95 : 1
+
     implicitWidth: 200
+
+    Behavior on scale {
+        SpringAnimation {
+            spring: 3
+            damping: 0.4
+        }
+    }
 
     Rectangle {
         id: musicpopuprepeatbutton
 
         anchors.bottom: parent.bottom
         anchors.right: parent.right
-        anchors.rightMargin: 110
+        anchors.rightMargin: Mpris.musicPlaying ? 110 : 100
 
-        radius: implicitHeight / 2
+        topLeftRadius: implicitHeight / 2
+        bottomLeftRadius: implicitHeight / 2
+        topRightRadius: Mpris.musicPlaying ? implicitHeight / 2 : 0
+        bottomRightRadius: Mpris.musicPlaying ? implicitHeight / 2 : 0
 
-        implicitWidth: Mpris.activePlayer?.loopState ?? 0 > 0 ? 100 : 25
+        implicitWidth: Mpris.activePlayer?.loopState > 0 ? 100 : 25
         implicitHeight: 25
 
-        scale: loopbuttonmousearea.containsMouse ? 0.95 : 1
+        scale: loopbuttonmousearea.containsMouse && Mpris.musicPlaying ? 0.95 : 1
 
         color: Colors.layer2
 
@@ -37,10 +49,32 @@ Item {
             }
         }
 
+
         Behavior on scale {
             SpringAnimation {
                 spring: 3
                 damping: 0.4
+            }
+        }
+
+        Behavior on topRightRadius {
+            SpringAnimation {
+                spring: 3
+                damping: 0.4
+            }
+        }
+
+        Behavior on bottomRightRadius {
+            SpringAnimation {
+                spring: 3
+                damping: 0.4
+            }
+        }
+
+        Behavior on anchors.rightMargin {
+            SpringAnimation {
+                spring: 15
+                damping: 1
             }
         }
 
@@ -72,7 +106,7 @@ Item {
 
                     color: Colors.text
 
-                    visible: Mpris.activePlayer?.loopState ?? 0 ? 1 : 0
+                    visible: Mpris.activePlayer?.loopState > 0 ? 1 : 0
                 }
 
                 Text {
@@ -108,14 +142,17 @@ Item {
 
         anchors.bottom: parent.bottom
         anchors.left: parent.left
-        anchors.leftMargin: 110
+        anchors.leftMargin: Mpris.musicPlaying ? 110 : 100
 
-        radius: implicitHeight / 2
+        topLeftRadius: Mpris.musicPlaying ? implicitHeight / 2 : 0
+        bottomLeftRadius: Mpris.musicPlaying ? implicitHeight / 2 : 0
+        topRightRadius: implicitHeight / 2
+        bottomRightRadius: implicitHeight / 2
 
-        implicitWidth: Mpris.activePlayer?.shuffle ?? 0 ? 100 : 25
+        implicitWidth: Mpris.activePlayer?.shuffle ? 100 : 25
         implicitHeight: 25
 
-        scale: shufflebuttonmousearea.containsMouse ? 0.95 : 1
+        scale: shufflebuttonmousearea.containsMouse && Mpris.musicPlaying ? 0.95 : 1
 
         color: Colors.layer2
 
@@ -130,6 +167,27 @@ Item {
             SpringAnimation {
                 spring: 3
                 damping: 0.4
+            }
+        }
+
+        Behavior on topLeftRadius {
+            SpringAnimation {
+                spring: 3
+                damping: 0.4
+            }
+        }
+
+        Behavior on bottomLeftRadius {
+            SpringAnimation {
+                spring: 3
+                damping: 0.4
+            }
+        }
+
+        Behavior on anchors.leftMargin {
+            SpringAnimation {
+                spring: 15
+                damping: 1
             }
         }
 
@@ -153,7 +211,7 @@ Item {
 
                     color: Colors.text
 
-                    visible: Mpris.activePlayer?.shuffle ?? 0 ? 1 : 0
+                    visible: Mpris.activePlayer?.shuffle ? 1 : 0
                 }
 
                 Text {
