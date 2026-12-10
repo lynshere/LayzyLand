@@ -6,7 +6,8 @@ also there wont be more main releases until then, main still uses Waybar and is 
   A nice looking and easy to modify hyprland rice using nice pastel colors
 <h1>
   
-<img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/e52a39d9-866e-4f2f-9760-4f5f9b93daf5" />
+<img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/7bbe180d-2378-4a69-a8d6-1fe90431c8be" />
+
 
 <h2>
   how to use
