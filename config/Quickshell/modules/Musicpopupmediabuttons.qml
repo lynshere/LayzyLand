@@ -11,23 +11,49 @@ Row {
     anchors.bottomMargin: 45
     anchors.horizontalCenter: parent.horizontalCenter
 
-    spacing: 8
+    spacing: Mpris.musicPlaying ? 8 : -1
+
+    scale: previusbuttonmousearea.containsMouse && !Mpris.musicPlaying || playbuttonmousearea.containsMouse && !Mpris.musicPlaying ||nextbuttonmousearea.containsMouse && !Mpris.musicPlaying ? 0.95 : 1
+
+    Behavior on scale {
+        SpringAnimation {
+            spring: 3
+            damping: 0.4
+        }
+    }
 
     Rectangle {
         id: musicpopuppreviusbutton
 
-        radius: implicitHeight / 2
+        topLeftRadius: implicitHeight / 2
+        bottomLeftRadius: implicitHeight / 2
+        topRightRadius: Mpris.musicPlaying ? 15 : 0
+        bottomRightRadius: Mpris.musicPlaying ? 15 : 0
 
         implicitWidth: 60
         implicitHeight: 50
 
-        scale: previusbuttonmousearea.containsMouse ? 0.95 : 1
+        scale: previusbuttonmousearea.containsMouse && Mpris.musicPlaying ? 0.95 : 1
 
         color: Colors.layer2
 
         Behavior on scale {
             SpringAnimation {
                 spring: 3
+                damping: 0.4
+            }
+        }
+
+        Behavior on topRightRadius {
+            SpringAnimation {
+                spring: 2
+                damping: 0.4
+            }
+        }
+
+        Behavior on bottomRightRadius {
+            SpringAnimation {
+                spring: 2
                 damping: 0.4
             }
         }
@@ -59,18 +85,18 @@ Row {
     Rectangle {
         id: musicpopupplaybutton
 
-        radius: Mpris.musicPlaying ? 15 : implicitHeight / 2
+        radius: Mpris.musicPlaying ? 15 : 0
 
         implicitWidth: Mpris.musicPlaying ? 90 : 50
         implicitHeight: 50
 
-        scale: playbuttonmousearea.containsMouse ? 0.95 : 1
+        scale: playbuttonmousearea.containsMouse && Mpris.musicPlaying ? 0.95 : 1
 
         color: Colors.layer2
 
         Behavior on radius {
             SpringAnimation {
-                spring: 3
+                spring: 2
                 damping: 0.4
             }
         }
@@ -85,7 +111,7 @@ Row {
         Behavior on implicitWidth {
             SpringAnimation {
                 spring: 15
-                damping: 0.4
+                damping: 1
             }
         }
 
@@ -116,18 +142,35 @@ Row {
     Rectangle {
         id: musicpopupnextbutton
 
-        radius: implicitHeight / 2
+        topRightRadius: implicitHeight / 2
+        bottomRightRadius: implicitHeight / 2
+        topLeftRadius: Mpris.musicPlaying ? 15 : 0
+        bottomLeftRadius: Mpris.musicPlaying ? 15 : 0
 
         implicitWidth: 60
         implicitHeight: 50
 
-        scale: nextbuttonmousearea.containsMouse ? 0.95 : 1
+        scale: nextbuttonmousearea.containsMouse && Mpris.musicPlaying ? 0.95 : 1
 
         color: Colors.layer2
 
         Behavior on scale {
             SpringAnimation {
                 spring: 3
+                damping: 0.4
+            }
+        }
+
+        Behavior on topLeftRadius {
+            SpringAnimation {
+                spring: 2
+                damping: 0.4
+            }
+        }
+
+        Behavior on bottomLeftRadius {
+            SpringAnimation {
+                spring: 2
                 damping: 0.4
             }
         }

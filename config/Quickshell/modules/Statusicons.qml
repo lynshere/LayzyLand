@@ -12,7 +12,7 @@ Rectangle {
     radius: height / 2
 
     implicitHeight: moduleheight
-    implicitWidth: 200
+    implicitWidth: (statusiconsrow.children.length * 44) + 20
 
     color: Colors.layer1
 
