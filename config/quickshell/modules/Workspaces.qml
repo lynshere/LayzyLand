@@ -48,12 +48,41 @@ Item {
                 Rectangle {
                     required property var modelData
 
+                    implicitWidth: modelData.focused ? 44 : 33
+                    implicitHeight: 22
+                    radius: implicitHeight / 2
+
+                    scale: workspacemousearea.containsMouse ? 0.95 : 1
+
+                    color: modelData.focused ? Colors.accent : Colors.layer2
+
+                    Behavior on implicitWidth {
+                        NumberAnimation {
+                            duration: 250
+                            easing.type: Easing.OutQuint
+                        }
+                    }
+
+                    Behavior on scale {
+                        SpringAnimation {
+                            spring: 3
+                            damping: 0.4
+                        }
+                    }
+
                     Text {
                         anchors.centerIn: parent
 
                         text: modelData.name
 
-                        color: modelData.focused ? Colors.layer1 : Colors.text
+                        color: modelData.focused | workspacemousearea.containsMouse ? Colors.layer1 : Colors.text
+
+                        Behavior on scale {
+                            SpringAnimation {
+                                spring: 3
+                                damping: 0.4
+                            }
+                        }
 
                         font {
                             weight: 800
@@ -69,17 +98,12 @@ Item {
                         }
                     }
 
-                    implicitWidth: modelData.focused ? 44 : 33
-                    implicitHeight: 22
-                    radius: implicitHeight / 2
+                    MouseArea {
+                        id: workspacemousearea
 
-                    color: modelData.focused ? Colors.accent : Colors.layer2
+                        anchors.fill: parent
 
-                    Behavior on implicitWidth {
-                        NumberAnimation {
-                            duration: 250
-                            easing.type: Easing.OutQuint
-                        }
+                        onClicked: Hyprland.dispatch(`hl.dsp.focus({ workspace = ${modelData.id} })`)
                     }
                 }
             }

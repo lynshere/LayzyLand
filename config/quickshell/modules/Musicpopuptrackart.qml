@@ -9,8 +9,8 @@ ClippingRectangle {
     anchors.horizontalCenter: parent.horizontalCenter
     anchors.topMargin: 10
 
-    width: 210
-    height: 210
+    implicitWidth: 210
+    implicitHeight: 210
 
     radius: 16
 

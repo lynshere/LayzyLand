@@ -76,14 +76,14 @@ Item {
 
             rect {
                 x: musicplayer.musicrectangle.x + topbar_shape.x + musicplayer.musicrectangle.implicitWidth / 2
-                y: topbar_shape.y + topbar_shape.height - 1
+                y: topbar_shape.y + topbar_shape.height - 3
             }
         }
 
         property bool musicpopoutopen
-        property bool musicpopoutfullyclosed: musicpopupscale.yScale < 0.05
+        property bool musicpopoutfullyclosed: musicpopupscale.yScale < 0.5
 
-        visible: musicpopoutopen || musicpopupscale.yScale > 0.000000000001
+        visible: musicpopoutopen || musicpopupscale.yScale > 0
 
         implicitWidth: 316
         implicitHeight: 416
