@@ -11,15 +11,16 @@ Rectangle {
     anchors.horizontalCenterOffset: 400
     anchors.verticalCenter: parent.verticalCenter
 
-    implicitWidth: mediabuttons.implicitWidth + 20
+    implicitWidth: Mpris.musicPlaying ? 128 : 94
     implicitHeight: moduleheight
+
     radius: implicitHeight / 2
 
     color: Colors.layer1
 
     Behavior on implicitWidth {
         SpringAnimation {
-            spring: 15
+            spring: 3
             damping: 0.4
         }
     }
@@ -29,16 +30,64 @@ Rectangle {
 
         anchors.centerIn: parent
 
-        spacing: 5
+        spacing: Mpris.musicPlaying ? 5 : -1
+
+        scale: previousbuttonmousearea.containsMouse && !Mpris.musicPlaying || playbuttonmousearea.containsMouse && !Mpris.musicPlaying ||nextbuttonmousearea.containsMouse && !Mpris.musicPlaying ? 0.95 : 1
+
+        Behavior on scale {
+            SpringAnimation {
+                spring: 3
+                damping: 0.4
+            }
+        }
+
+        Behavior on spacing {
+            SpringAnimation {
+                spring: 3
+                damping: 0.4
+            }
+        }
 
         Rectangle {
-            visible: Mpris.musicPlaying
+            topLeftRadius: implicitHeight / 2
+            bottomLeftRadius: implicitHeight / 2
+            topRightRadius: Mpris.musicPlaying ? 5 : 0
+            bottomRightRadius: Mpris.musicPlaying ? 5 : 0
 
-            implicitWidth: 33
+            implicitWidth: Mpris.musicPlaying ? 33 : 22
             implicitHeight: 22
-            radius: implicitHeight / 2
 
-            color: previousbuttonmousearea.containsMouse ? Colors.accent : Colors.layer2
+            scale: previousbuttonmousearea.containsMouse && Mpris.musicPlaying ? 0.95 : 1
+
+            color: Colors.layer2
+
+            Behavior on scale {
+                SpringAnimation {
+                    spring: 3
+                    damping: 0.4
+                }
+            }
+
+            Behavior on implicitWidth {
+                SpringAnimation {
+                    spring: 3
+                    damping: 0.4
+                }
+            }
+
+            Behavior on topRightRadius {
+                SpringAnimation {
+                    spring: 2
+                    damping: 0.4
+                }
+            }
+
+            Behavior on bottomRightRadius {
+                SpringAnimation {
+                    spring: 2
+                    damping: 0.4
+                }
+            }
 
             Text {
                 anchors.centerIn: parent
@@ -67,9 +116,26 @@ Rectangle {
         Rectangle {
             implicitWidth: 44
             implicitHeight: 22
-            radius: implicitHeight / 2
 
-            color: playbuttonmousearea.containsMouse ? Colors.accent : Colors.layer2
+            radius: Mpris.musicPlaying ? 5 : 0
+
+            color: Colors.layer2
+
+            scale: playbuttonmousearea.containsMouse && Mpris.musicPlaying ? 0.95 : 1
+
+            Behavior on radius {
+                SpringAnimation {
+                    spring: 2
+                    damping: 0.4
+                }
+            }
+
+            Behavior on scale {
+                SpringAnimation {
+                    spring: 3
+                    damping: 0.4
+                }
+            }
 
             Text {
                 anchors.centerIn: parent
@@ -96,13 +162,45 @@ Rectangle {
         }
 
         Rectangle {
-            visible: Mpris.musicPlaying
+            topRightRadius: implicitHeight / 2
+            bottomRightRadius: implicitHeight / 2
+            topLeftRadius: Mpris.musicPlaying ? 5 : 0
+            bottomLeftRadius: Mpris.musicPlaying ? 5 : 0
 
-            implicitWidth: 33
+            implicitWidth: Mpris.musicPlaying ? 33 : 22
             implicitHeight: 22
-            radius: implicitHeight / 2
 
-            color: nextbuttonmousearea.containsMouse ? Colors.accent : Colors.layer2
+            scale: nextbuttonmousearea.containsMouse && Mpris.musicPlaying ? 0.95 : 1
+
+            color: Colors.layer2
+
+            Behavior on scale {
+                SpringAnimation {
+                    spring: 3
+                    damping: 0.4
+                }
+            }
+
+            Behavior on implicitWidth {
+                SpringAnimation {
+                    spring: 3
+                    damping: 0.4
+                }
+            }
+
+            Behavior on topLeftRadius {
+                SpringAnimation {
+                    spring: 2
+                    damping: 0.4
+                }
+            }
+
+            Behavior on bottomLeftRadius {
+                SpringAnimation {
+                    spring: 2
+                    damping: 0.4
+                }
+            }
 
             Text {
                 anchors.centerIn: parent

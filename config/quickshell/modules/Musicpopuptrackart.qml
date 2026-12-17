@@ -7,7 +7,7 @@ import qs.popups
 ClippingRectangle {
     anchors.top: parent.top
     anchors.horizontalCenter: parent.horizontalCenter
-    anchors.topMargin: 10
+    anchors.topMargin: 15
 
     implicitWidth: 210
     implicitHeight: 210

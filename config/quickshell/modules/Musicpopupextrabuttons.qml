@@ -42,6 +42,8 @@ Item {
 
         color: Colors.layer2
 
+        visible: Mpris.activePlayer.loopSupported
+
         Behavior on implicitWidth {
             SpringAnimation {
                 spring: 15
@@ -104,7 +106,7 @@ Item {
                     font.pixelSize: 16
                     font.weight: 800
 
-                    color: Colors.text
+                    color: loopbuttonmousearea.containsMouse ? Colors.text_dark : Colors.text
 
                     visible: Mpris.activePlayer?.loopState > 0 ? 1 : 0
                 }
@@ -120,7 +122,7 @@ Item {
                     }
                     renderType: Text.CurveRendering
 
-                    color: Mpris.activePlayer?.loopState ?? 0 ? Colors.accent : Colors.text
+                    color: Mpris.activePlayer?.loopState ?? 0 ? Colors.accent : loopbuttonmousearea.containsMouse? Colors.text_dark : Colors.text
                 }
             }
         }
@@ -155,6 +157,8 @@ Item {
         scale: shufflebuttonmousearea.containsMouse && Mpris.musicPlaying ? 0.95 : 1
 
         color: Colors.layer2
+
+        visible: Mpris.activePlayer.shuffleSupported
 
         Behavior on implicitWidth {
             SpringAnimation {
@@ -209,7 +213,7 @@ Item {
                     font.pixelSize: 16
                     font.weight: 800
 
-                    color: Colors.text
+                    color: shufflebuttonmousearea.containsMouse ? Colors.text_dark : Colors.text
 
                     visible: Mpris.activePlayer?.shuffle ? 1 : 0
                 }
@@ -225,7 +229,7 @@ Item {
                     }
                     renderType: Text.CurveRendering
 
-                    color: Mpris.activePlayer?.shuffle ?? 0 ? Colors.accent : Colors.text
+                    color: Mpris.activePlayer?.shuffle ?? 0 ? Colors.accent : shufflebuttonmousearea.containsMouse? Colors.text_dark : Colors.text
                 }
             }
         }

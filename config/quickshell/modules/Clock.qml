@@ -5,11 +5,12 @@ import qs.services
 Rectangle {
     id: clockrect
 
-    anchors.centerIn: parent
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.horizontalCenter: parent.horizontalCenter
     anchors.horizontalCenterOffset: -110
 
     implicitHeight: moduleheight
-    implicitWidth: clock.implicitWidth + 20
+    implicitWidth: clock.implicitWidth + 8
     radius: implicitHeight / 2
 
     color: Colors.layer1

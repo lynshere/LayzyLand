@@ -12,16 +12,16 @@ Rectangle {
     radius: height / 2
 
     implicitHeight: moduleheight
-    implicitWidth: (statusiconsrow.children.length * 44) + 20
+    implicitWidth: (statusiconsrow.children.length * 44) + 8
 
     color: Colors.layer1
 
     Row {
         id: statusiconsrow
 
-        spacing: 20
+        spacing: 2
         anchors.fill: parent
-        anchors.leftMargin: 10
+        anchors.leftMargin: 4
 
         Networkicon {}
     }

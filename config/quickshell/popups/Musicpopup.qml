@@ -120,6 +120,32 @@ Item {
                 }
             }
 
+            Rectangle {
+                implicitWidth: 270
+                implicitHeight: 160
+
+                anchors.bottom: parent.bottom
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.bottomMargin: 9
+
+                radius: 15
+
+                color: Colors.layer1
+            }
+
+            Rectangle {
+                implicitWidth: 220
+                implicitHeight: 220
+
+                anchors.top: parent.top
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.topMargin: 10
+
+                radius: 15
+
+                color: Colors.layer1
+            }
+
             Musicpopupmediabuttons {}
 
             Musicpopupextrabuttons {}
