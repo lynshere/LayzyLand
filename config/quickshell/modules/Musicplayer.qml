@@ -109,7 +109,7 @@ Rectangle {
 
                 anchors.fill: parent
 
-                onClicked: Mpris.activePlayer.previous()
+                onClicked: Mpris.activePlayer?.previous()
             }
         }
 
@@ -157,7 +157,7 @@ Rectangle {
 
                 anchors.fill: parent
 
-                onClicked: Mpris.activePlayer.togglePlaying()
+                onClicked: Mpris.activePlayer?.togglePlaying()
             }
         }
 
@@ -222,7 +222,7 @@ Rectangle {
 
                 anchors.fill: parent
 
-                onClicked: Mpris.activePlayer.next()
+                onClicked: Mpris.activePlayer?.next()
             }
         }
     }

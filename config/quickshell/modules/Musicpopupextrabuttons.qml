@@ -42,7 +42,7 @@ Item {
 
         color: Colors.layer2
 
-        visible: Mpris.activePlayer.loopSupported
+        visible: Mpris.activePlayer?.loopSupported ? 1 : 0
 
         Behavior on implicitWidth {
             SpringAnimation {
@@ -158,7 +158,7 @@ Item {
 
         color: Colors.layer2
 
-        visible: Mpris.activePlayer.shuffleSupported
+        visible: Mpris.activePlayer?.shuffleSupported ? 1 : 0
 
         Behavior on implicitWidth {
             SpringAnimation {

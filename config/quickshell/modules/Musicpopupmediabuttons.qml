@@ -8,7 +8,7 @@ Row {
     id: musicpopupmediabuttons
 
     anchors.bottom: parent.bottom
-    anchors.bottomMargin: Mpris.activePlayer.loopSupported && Mpris.activePlayer.shuffleSupported ? 45 : 33
+    anchors.bottomMargin: Mpris.activePlayer?.loopSupported && Mpris.activePlayer?.shuffleSupported ? 45 : 33
     anchors.horizontalCenter: parent.horizontalCenter
 
     spacing: Mpris.musicPlaying ? 8 : -1
