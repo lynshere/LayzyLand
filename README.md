@@ -1,8 +1,4 @@
 <h1>
-  This is the ALPHA branch
-</h1>
-
-<h1>
   A nice looking and easy to modify hyprland rice using nice pastel colors
 <h1>
   
