@@ -2,7 +2,8 @@
   A nice looking and easy to modify hyprland rice using nice pastel colors
 <h1>
   
-<img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/7bbe180d-2378-4a69-a8d6-1fe90431c8be" />
+<img width="2560" height="1438" alt="image" src="https://github.com/user-attachments/assets/683f9098-37ad-4eeb-a4a3-f4b82dc92edc" />
+
 
 
 <h2>
