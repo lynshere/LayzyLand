@@ -12,31 +12,20 @@
 clone this repo and put everything it its place
 
 <h3>
-  what to install 
+  what this config is for
 </h3>
 
-<h4>
-needed
-</h4>
 quickshell
 
-hyprlauncher (modify to use something that isn't hyprlauncher)
+hyprlauncher
 
 hyprpaper
 
 hyprlock
 
-kitty (once again, mod)
-
-<h4>
-optional (just things this is defaults to, modify to use something else)
-</h4>
+kitty
 
 fish (set as shell)
-
-hyprfm
-
-firefox
 
 <h3>
   Key binds
@@ -56,6 +45,7 @@ V: Float
 
 uses regular stuff for window moving and workspaces
 
-current release is 0.3.0 Ceterosexual 
+current release is 0.3.2 Ceterosexual 
 
-<img width="220" height="132" alt="image" src="https://github.com/user-attachments/assets/e262dd9f-714c-42f8-afb8-963a586e8cd6" />
+<img width="220" height="132" alt="image" src="https://github.com/user-attachments/assets/39ff8ce7-7aae-4a66-9879-e3d87d7032dd" />
+
