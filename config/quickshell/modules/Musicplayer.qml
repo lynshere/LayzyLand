@@ -90,7 +90,9 @@ Rectangle {
             }
 
             Text {
-                anchors.centerIn: parent
+                anchors.verticalCenter: parent.verticalCenter
+                anchors.right: parent.right
+                anchors.rightMargin: Mpris.musicPlaying ? 4 : -2
 
                 text: "skip_previous"
 
@@ -102,6 +104,13 @@ Rectangle {
                 renderType: Text.CurveRendering
 
                 color: previousbuttonmousearea.containsMouse ? Colors.text_dark : Colors.text
+
+                Behavior on anchors.rightMargin {
+                    SpringAnimation {
+                        spring: 3
+                        damping: 0.4
+                    }
+                }
             }
 
             MouseArea {
@@ -203,7 +212,9 @@ Rectangle {
             }
 
             Text {
-                anchors.centerIn: parent
+                anchors.verticalCenter: parent.verticalCenter
+                anchors.left: parent.left
+                anchors.leftMargin: Mpris.musicPlaying ? 4 : -2
 
                 text: "skip_next"
 
@@ -215,6 +226,13 @@ Rectangle {
                 renderType: Text.CurveRendering
 
                 color: nextbuttonmousearea.containsMouse ? Colors.text_dark : Colors.text
+
+                Behavior on anchors.leftMargin {
+                    SpringAnimation {
+                        spring: 3
+                        damping: 0.4
+                    }
+                }
             }
 
             MouseArea {

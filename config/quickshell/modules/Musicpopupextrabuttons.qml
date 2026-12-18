@@ -32,8 +32,8 @@ Item {
 
         topLeftRadius: implicitHeight / 2
         bottomLeftRadius: implicitHeight / 2
-        topRightRadius: Mpris.musicPlaying ? implicitHeight / 2 : 0
-        bottomRightRadius: Mpris.musicPlaying ? implicitHeight / 2 : 0
+        topRightRadius: Mpris.musicPlaying ? 6 : 0
+        bottomRightRadius: Mpris.musicPlaying ? 6 : 0
 
         implicitWidth: Mpris.activePlayer?.loopState > 0 ? 100 : 25
         implicitHeight: 25
@@ -91,6 +91,27 @@ Item {
 
                 Text {
 
+                    text: "repeat"
+
+                    font.family: "Material Symbols Rounded"
+                    font.pixelSize: Mpris.activePlayer?.loopState > 0 ? 25 : 23
+                    font.variableAxes: {
+                        "FILL": 1
+                    }
+                    renderType: Text.CurveRendering
+
+                    color: Mpris.activePlayer?.loopState ?? 0 ? Colors.accent : loopbuttonmousearea.containsMouse? Colors.text_dark : Colors.text
+
+                    Behavior on font.pixelSize {
+                        SpringAnimation {
+                            spring: 15
+                            damping: 1
+                        }
+                    }
+                }
+
+                Text {
+
                     anchors.verticalCenter: parent.verticalCenter
 
                     text: {
@@ -109,20 +130,6 @@ Item {
                     color: loopbuttonmousearea.containsMouse ? Colors.text_dark : Colors.text
 
                     visible: Mpris.activePlayer?.loopState > 0 ? 1 : 0
-                }
-
-                Text {
-
-                    text: "repeat"
-
-                    font.family: "Material Symbols Rounded"
-                    font.pixelSize: 25
-                    font.variableAxes: {
-                        "FILL": 1
-                    }
-                    renderType: Text.CurveRendering
-
-                    color: Mpris.activePlayer?.loopState ?? 0 ? Colors.accent : loopbuttonmousearea.containsMouse? Colors.text_dark : Colors.text
                 }
             }
         }
@@ -146,8 +153,8 @@ Item {
         anchors.left: parent.left
         anchors.leftMargin: Mpris.musicPlaying ? 110 : 100
 
-        topLeftRadius: Mpris.musicPlaying ? implicitHeight / 2 : 0
-        bottomLeftRadius: Mpris.musicPlaying ? implicitHeight / 2 : 0
+        topLeftRadius: Mpris.musicPlaying ? 6 : 0
+        bottomLeftRadius: Mpris.musicPlaying ? 6 : 0
         topRightRadius: implicitHeight / 2
         bottomRightRadius: implicitHeight / 2
 
@@ -223,13 +230,20 @@ Item {
                     text: "Shuffle"
 
                     font.family: "Material Symbols Rounded"
-                    font.pixelSize: 25
+                    font.pixelSize: Mpris.activePlayer?.shuffle ?? 0 ? 25 : 23
                     font.variableAxes: {
                         "FILL": 1
                     }
                     renderType: Text.CurveRendering
 
                     color: Mpris.activePlayer?.shuffle ?? 0 ? Colors.accent : shufflebuttonmousearea.containsMouse? Colors.text_dark : Colors.text
+
+                    Behavior on font.pixelSize {
+                        SpringAnimation {
+                            spring: 15
+                            damping: 1
+                        }
+                    }
                 }
             }
         }
