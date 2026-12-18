@@ -1,4 +1,8 @@
 <h1>
+  This is the alpha branch
+</h1>
+
+<h1>
   A nice looking and easy to modify hyprland rice using nice pastel colors
 <h1>
   
@@ -49,4 +53,3 @@ uses regular stuff for window moving and workspaces
 current release is 0.3.2 Ceterosexual 
 
 <img width="220" height="132" alt="image" src="https://github.com/user-attachments/assets/39ff8ce7-7aae-4a66-9879-e3d87d7032dd" />
-
