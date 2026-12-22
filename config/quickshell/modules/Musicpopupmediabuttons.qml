@@ -7,8 +7,8 @@ import qs.popups
 Row {
     id: musicpopupmediabuttons
 
-    anchors.bottom: parent.bottom
-    anchors.bottomMargin: Mpris.activePlayer?.loopSupported && Mpris.activePlayer?.shuffleSupported ? 45 : 33
+    anchors.top: parent.top
+    anchors.topMargin: Mpris.activePlayer?.loopSupported && Mpris.activePlayer?.shuffleSupported ? 65 : 87
     anchors.horizontalCenter: parent.horizontalCenter
 
     spacing: Mpris.musicPlaying ? 8 : -1

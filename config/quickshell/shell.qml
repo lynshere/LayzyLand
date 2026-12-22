@@ -4,9 +4,9 @@ import QtQuick.Window
 import qs.modules
 import qs.services
 import qs.popups
-import qs.tests
 
 PanelWindow {
+
     id: topbar
 
     property int moduleheight: 28
@@ -17,9 +17,7 @@ PanelWindow {
         right: true
     }
 
-    margins {
-        top: 20
-    }
+    margins.top: 20
 
     implicitHeight: 34
     color: "transparent"
@@ -41,16 +39,11 @@ PanelWindow {
 
         Musicplayer {
             id: musicplayer
+
+            musicpopup: musicpopup
         }
 
         Statusicons {}
-
-        Musicpopupmousearea {
-            id: musicpopupmousearea
-
-            musicpopup: musicpopup
-            musicplayer: musicplayer
-        }
     }
 
     Musicpopup{
@@ -59,6 +52,5 @@ PanelWindow {
         musicplayer: musicplayer
         topbar_shape: topbar_shape
         topbar: topbar
-        mousearea: musicpopupmousearea
     }
 }

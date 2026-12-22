@@ -6,37 +6,17 @@ import qs.services
 import qs.popups
 
 Item {
+    required property var musicplayer
+    required property var topbar_shape
+    required property var topbar
+
 
     width: 0
     height: 0
 
-    property alias musicpopupopendelay: musicpopupopendelay
-    property alias musicpopupclosedelay: musicpopupclosedelay
-    property alias musicpopoutopen: musicpopup.musicpopoutopen
-    property alias musicpopupscale: musicpopupscale
-    property bool mouseinsidepopup: musicpopuphoverhandler.hovered
-
-    required property var musicplayer
-    required property var topbar_shape
-    required property var mousearea
-    required property var topbar
-
-    Connections {
-        target: Mpris
-
-        function onMusicPlayingChanged() {
-            musicpopupopendelay.stop();
-            musicpopupclosedelay.stop();
-
-            if (Mpris.musicPlaying) {
-                if (musicpopupscale.yScale > 0.00001) {
-                    musicpopup.musicpopoutopen = true;
-                } else {
-                    musicpopupopendelay.start();
-                }
-            } else if (!Mpris.musicPlaying && !mousearea.containsMouse && !musicpopuphoverhandler.hovered) {
-                musicpopup.musicpopoutopen = false;
-            }
+    function whilstcloseing() {
+        if (!musicpopup.musicpopupfullycolsed) {
+            musicpopup.musicpopupopen = true
         }
     }
 
@@ -46,11 +26,9 @@ Item {
         interval: 400
         repeat: false
 
-        onTriggered: {
-            if (Mpris.musicPlaying && mousearea.containsMouse && !musicpopup.musicpopoutopen) {
-                musicpopup.musicpopoutopen = true;
-            }
-        }
+        running: Mpris.musicPlaying && musicplayer.hoverd && musicpopup.musicpopupfullycolsed == true
+
+        onTriggered: musicpopup.musicpopupopen = true
     }
 
     Timer {
@@ -59,16 +37,12 @@ Item {
         interval: 300
         repeat: false
 
-        onTriggered: {
-            if (!mousearea.containsMouse && !musicpopup.mouseinsidepopup) {
-                musicpopup.musicpopoutopen = false;
-            }
-        }
+        running: !musicplayer.hoverd && !musicpopupmousearea.containsMouse
+
+        onTriggered: musicpopup.musicpopupopen = false
     }
 
-    PopupWindow {
-        id: musicpopup
-
+    PopupWindow{
         anchor.window: topbar
         anchor {
             edges: Edges.Bottom
@@ -80,96 +54,89 @@ Item {
             }
         }
 
-        property bool musicpopoutopen
-        property bool musicpopoutfullyclosed: musicpopupscale.yScale < 0.5
-
-        visible: musicpopoutopen || musicpopupscale.yScale > 0
-
-        implicitWidth: 316
-        implicitHeight: 416
+        width: 316
+        height: 416
 
         color: "transparent"
 
-        Rectangle {
-            id: musicpopupcontent
+        visible: true
+
+        MouseArea {
+            id: musicpopupwindowmousearea
 
             anchors.fill: parent
-            anchors {
-                leftMargin: 8
-                rightMargin: 8
-                bottomMargin: 8
-            }
 
-            bottomLeftRadius: 16
-            bottomRightRadius: 16
+            hoverEnabled: true
+
+            onContainsMouseChanged: {
+                if (containsMouse) {
+                    whilstcloseing()
+                }
+            }
+        }
+
+        Rectangle{
+            id: musicpopup
+
+            anchors.horizontalCenter: parent.horizontalCenter
+
+            property bool musicpopupopen
+            property bool musicpopupfullycolsed: height < 5
+
+            width: 300
+            height: musicpopupopen ? 400 : 0
+
+            bottomLeftRadius: 20
+            bottomRightRadius: 20
 
             color: Colors.base
 
-            transform: Scale {
-                id: musicpopupscale
-                origin.x: musicpopupcontent.width / 2
-                origin.y: 0
-                xScale: 1
-                yScale: musicpopup.musicpopoutopen ? 1 : 0
-
-                Behavior on yScale {
-                    SpringAnimation {
-                        spring: 5
-                        damping: 0.4
-                    }
+            Behavior on height {
+                SpringAnimation {
+                    spring: 4
+                    damping: 0.35
                 }
             }
+
+            MouseArea{
+                id: musicpopupmousearea
+
+                anchors{
+                    fill: parent
+                    leftMargin: -8
+                    rightMargin: -8
+                    bottomMargin: -8
+                }
+
+                hoverEnabled: true
+            }
+
+            clip: true
 
             Rectangle {
                 implicitWidth: 270
-                implicitHeight: 160
-
-                anchors.bottom: parent.bottom
-                anchors.horizontalCenter: parent.horizontalCenter
-                anchors.bottomMargin: 9
-
-                radius: 15
-
-                color: Colors.layer1
-            }
-
-            Rectangle {
-                implicitWidth: 220
-                implicitHeight: 220
+                implicitHeight: 150
 
                 anchors.top: parent.top
                 anchors.horizontalCenter: parent.horizontalCenter
-                anchors.topMargin: 10
+                anchors.topMargin: 241
 
                 radius: 15
 
                 color: Colors.layer1
+
+                Musicpopuptrackname {}
+
+                Musicpopupartistname {}
+
+                Musicpopupprogressbar {}
+
+                Musicpopupmediabuttons {}
+
+                Musicpopupextrabuttons {}
             }
-
-            Musicpopupmediabuttons {}
-
-            Musicpopupextrabuttons {}
-
-            Musicpopuptrackname {}
-
-            Musicpopupartistname {}
 
             Musicpopuptrackart {}
-
-            Musicpopupprogressbar {}
-        }
-
-        HoverHandler {
-            id: musicpopuphoverhandler
-
-            onHoveredChanged: {
-                if (hovered && musicpopup.musicpopoutfullyclosed == false) {
-                    musicpopupclosedelay.stop();
-                    musicpopup.musicpopoutopen = true;
-                } else {
-                    musicpopupclosedelay.start();
-                }
-            }
         }
     }
 }

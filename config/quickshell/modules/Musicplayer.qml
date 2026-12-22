@@ -2,10 +2,13 @@ import QtQuick
 import qs.services
 
 Rectangle {
-    //probably rework aswell
-
     id: musicrectangle
+
+    required property var musicpopup
+
     property alias musicrectangle: musicrectangle
+
+    property bool hoverd: musicplayermousearea.containsMouse
 
     anchors.horizontalCenter: parent.horizontalCenter
     anchors.horizontalCenterOffset: 400
@@ -17,6 +20,26 @@ Rectangle {
     radius: implicitHeight / 2
 
     color: Colors.layer1
+
+    MouseArea {
+        id: musicplayermousearea
+
+        anchors{
+            fill: parent
+            leftMargin: -30
+            rightMargin: -30
+            topMargin: -5
+            bottomMargin: -5
+        }
+
+        hoverEnabled: true
+
+        onContainsMouseChanged: {
+            if (containsMouse) {
+                musicpopup.whilstcloseing()
+            }
+        }
+    }
 
     Behavior on implicitWidth {
         SpringAnimation {

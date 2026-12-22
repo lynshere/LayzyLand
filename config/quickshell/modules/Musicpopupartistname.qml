@@ -9,7 +9,7 @@ Text {
 
     anchors.horizontalCenter: parent.horizontalCenter
     anchors.top: parent.top
-    anchors.topMargin: 265
+    anchors.topMargin: 22
 
     text: Mpris.activePlayer?.trackArtist ?? 0
 

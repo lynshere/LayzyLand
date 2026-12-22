@@ -4,23 +4,36 @@ import qs.modules
 import qs.services
 import qs.popups
 
-ClippingRectangle {
+Rectangle {
+    implicitWidth: 220
+    implicitHeight: 220
+
     anchors.top: parent.top
     anchors.horizontalCenter: parent.horizontalCenter
-    anchors.topMargin: 15
-
-    implicitWidth: 210
-    implicitHeight: 210
+    anchors.topMargin: 10
 
     radius: 16
 
-    Image {
-        anchors.centerIn: parent
+    color: Colors.layer1
 
-        height: 210
+    ClippingRectangle {
+        anchors.top: parent.top
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.topMargin: 5
 
-        fillMode: Image.PreserveAspectFit
+        implicitWidth: 210
+        implicitHeight: 210
 
-        source: Mpris.activePlayer?.trackArtUrl ?? ""
+        radius: 16
+
+        Image {
+            anchors.centerIn: parent
+
+            height: 210
+
+            fillMode: Image.PreserveAspectFit
+
+            source: Mpris.activePlayer?.trackArtUrl ?? ""
+        }
     }
 }

@@ -9,7 +9,7 @@ Item {
     id: musicpopupmediabuttons
 
     anchors.bottom: parent.bottom
-    anchors.bottomMargin: 13
+    anchors.bottomMargin: 5
     anchors.horizontalCenter: parent.horizontalCenter
 
     scale: loopbuttonmousearea.containsMouse && !Mpris.musicPlaying || shufflebuttonmousearea.containsMouse && !Mpris.musicPlaying ? 0.95 : 1

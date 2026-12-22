@@ -10,7 +10,7 @@ Canvas {
 
     anchors.bottom: parent.bottom
     anchors.horizontalCenter: parent.horizontalCenter
-    anchors.bottomMargin: 90
+    anchors.bottomMargin: 75
 
     width: 250
     height: 50
