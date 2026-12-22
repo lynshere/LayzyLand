@@ -54,8 +54,8 @@ Item {
             }
         }
 
-        width: 316
-        height: 416
+        implicitWidth: 316
+        implicitHeight: 416
 
         color: "transparent"
 
