@@ -1,8 +1,4 @@
-<h1>
-  This is the alpha branch
-</h1>
-
-<h1>
+<h1>https://github.com/lynshere/LayzyLand/blob/main/README.md
   A nice looking and easy to modify hyprland rice using nice pastel colors
 <h1>
   
