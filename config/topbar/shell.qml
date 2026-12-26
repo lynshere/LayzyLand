@@ -43,13 +43,25 @@ PanelWindow {
             musicpopup: musicpopup
         }
 
-        Statusicons {}
+        Statusicons {
+            id: statusicons
+
+            statuspopup: statuspopup
+        }
     }
 
-    Musicpopup{
+    Musicpopup {
         id: musicpopup
 
         musicplayer: musicplayer
+        topbar_shape: topbar_shape
+        topbar: topbar
+    }
+
+    Statuspopup {
+        id: statuspopup
+
+        statusicons: statusicons
         topbar_shape: topbar_shape
         topbar: topbar
     }

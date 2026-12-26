@@ -14,9 +14,21 @@ Rectangle {
 
     color: Colors.layer2
 
+    required property var statuspopup
+
     property var wifiDevice: Networking.devices.values.find(device => device.type === DeviceType.Wifi)
 
     property var wifi: wifiDevice?.networks.values.find(network => network.connected) ?? null
+
+    property alias hovered: networkiconmousearea.containsMouse
+
+    MouseArea {
+        id: networkiconmousearea
+
+        anchors.fill: parent
+
+        acceptedButtons: Qt.NoButton
+    }
 
     Text {
         anchors.centerIn: parent

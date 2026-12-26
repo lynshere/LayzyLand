@@ -10,7 +10,6 @@ Item {
     required property var topbar_shape
     required property var topbar
 
-
     width: 0
     height: 0
 
@@ -23,12 +22,15 @@ Item {
     Timer {
         id: musicpopupopendelay
 
-        interval: 400
+        interval: 300
         repeat: false
 
         running: Mpris.musicPlaying && musicplayer.hoverd && musicpopup.musicpopupfullycolsed == true
 
-        onTriggered: musicpopup.musicpopupopen = true
+        onTriggered: {
+            musicpopup.musicpopupopen = true
+            musicpopupwindow.isvisible = true
+        }
     }
 
     Timer {
@@ -42,7 +44,22 @@ Item {
         onTriggered: musicpopup.musicpopupopen = false
     }
 
+    Timer {
+        id: musicpopupvisibletimer
+
+        interval: 10
+        repeat: false
+
+        running: musicpopup.musicpopupfullycolsed
+
+        onTriggered: musicpopupwindow.isvisible = false
+    }
+
     PopupWindow{
+        id: musicpopupwindow
+
+        property bool isvisible
+
         anchor.window: topbar
         anchor {
             edges: Edges.Bottom
@@ -59,7 +76,7 @@ Item {
 
         color: "transparent"
 
-        visible: true
+        visible: isvisible
 
         MouseArea {
             id: musicpopupwindowmousearea
@@ -75,13 +92,13 @@ Item {
             }
         }
 
-        Rectangle{
+        Rectangle {
             id: musicpopup
 
             anchors.horizontalCenter: parent.horizontalCenter
 
             property bool musicpopupopen
-            property bool musicpopupfullycolsed: height < 5
+            property bool musicpopupfullycolsed: height < 0.1
 
             width: 300
             height: musicpopupopen ? 400 : 0

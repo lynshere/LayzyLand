@@ -37,7 +37,7 @@ local menu = "hyprlauncher"
 -- end)
 
 hl.on("hyprland.start", function ()
-	hl.exec_cmd("hyprpaper & qs -p ~/.config/quickshell/ & hyprlock")
+	hl.exec_cmd("hyprpaper & qs -p ~/.config/topbar/ & hyprlock")
 end)
 
 -------------------------------
@@ -363,6 +363,13 @@ hl.window_rule({
 
     no_focus = true,
 })
+
+for i = 1, 5 do
+    hl.workspace_rule({
+        workspace = tostring(i),
+        persistent = true
+    })
+end
 
 -- Layer rules also return a handle.
 -- local overlayLayerRule = hl.layer_rule({

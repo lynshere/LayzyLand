@@ -1,3 +1,4 @@
+import Quickshell
 import QtQuick
 import qs.services
 
@@ -21,10 +22,12 @@ Rectangle {
 
     color: Colors.layer1
 
+    visible: true
+
     MouseArea {
         id: musicplayermousearea
 
-        anchors{
+        anchors {
             fill: parent
             leftMargin: -30
             rightMargin: -30
@@ -184,12 +187,26 @@ Rectangle {
                 color: playbuttonmousearea.containsMouse ? Colors.text_dark : Colors.text
             }
 
+            Timer {
+                id: spotifystartdelay
+                interval: 2500
+                repeat: false
+                onTriggered: Mpris.activePlayer?.togglePlaying()
+            }
+
             MouseArea {
                 id: playbuttonmousearea
 
                 anchors.fill: parent
 
-                onClicked: Mpris.activePlayer?.togglePlaying()
+                onClicked: {
+                    if (Mpris.activePlayer) {
+                        Mpris.activePlayer.togglePlaying()
+                    } else {
+                        Quickshell.execDetached(["spotify"])
+                        spotifystartdelay.start()
+                    }
+                }
             }
         }
 
