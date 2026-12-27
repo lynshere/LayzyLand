@@ -1,4 +1,3 @@
-import Quickshell
 import QtQuick
 import qs.services
 
@@ -15,14 +14,14 @@ Rectangle {
     anchors.horizontalCenterOffset: 400
     anchors.verticalCenter: parent.verticalCenter
 
-    implicitWidth: Mpris.musicPlaying ? 128 : 94
+    implicitWidth: Mpris.musicPlaying ? 128 : Mpris.activePlayer ? 94 : 0
     implicitHeight: moduleheight
 
     radius: implicitHeight / 2
 
     color: Colors.layer1
 
-    visible: true
+    clip: true
 
     MouseArea {
         id: musicplayermousearea
@@ -48,6 +47,13 @@ Rectangle {
         SpringAnimation {
             spring: 3
             damping: 0.4
+        }
+    }
+
+    Behavior on opacity {
+        SpringAnimation {
+            spring: 15
+            damping: 1
         }
     }
 
@@ -187,26 +193,12 @@ Rectangle {
                 color: playbuttonmousearea.containsMouse ? Colors.text_dark : Colors.text
             }
 
-            Timer {
-                id: spotifystartdelay
-                interval: 2500
-                repeat: false
-                onTriggered: Mpris.activePlayer?.togglePlaying()
-            }
-
             MouseArea {
                 id: playbuttonmousearea
 
                 anchors.fill: parent
 
-                onClicked: {
-                    if (Mpris.activePlayer) {
-                        Mpris.activePlayer.togglePlaying()
-                    } else {
-                        Quickshell.execDetached(["spotify"])
-                        spotifystartdelay.start()
-                    }
-                }
+                onClicked: Mpris.activePlayer.togglePlaying()
             }
         }
 
