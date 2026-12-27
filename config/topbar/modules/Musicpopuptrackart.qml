@@ -34,40 +34,6 @@ Rectangle {
             fillMode: Image.PreserveAspectFit
 
             source: Mpris.activePlayer?.trackArtUrl ?? ""
-
-            clip: true
-
-            Row {
-                spacing: 3
-                height: 100
-
-                anchors.horizontalCenter: parent.horizontalCenter
-                anchors.horizontalCenterOffset: 1
-                anchors.bottom: parent.bottom
-
-                Repeater {
-                    model: Cava.values
-
-                    Rectangle {
-                        required property int modelData
-
-                        width: 7
-
-                        anchors.bottom: parent.bottom
-                        anchors.bottomMargin: -4
-
-                        height: Math.max(2, (modelData / 100) * parent.height / 0.5)
-
-                        radius: height / 2
-
-                        color: Colors.layer1
-
-                        Behavior on height {
-                            NumberAnimation { duration: 50 }
-                        }
-                    }
-                }
-            }
         }
     }
 }
