@@ -1,8 +1,4 @@
 <h1>
-  This is the alpha branch
-</h1>
-
-<h1>
   A nice looking and easy to modify hyprland rice using nice pastel colors
 <h1>
   
@@ -46,7 +42,7 @@ Q: close window
 
 F: fullscreen
 
-V: Float
+I: ambient mode
 
 uses regular stuff for window moving and workspaces
 
