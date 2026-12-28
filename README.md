@@ -46,6 +46,7 @@ I: ambient mode
 
 uses regular stuff for window moving and workspaces
 
-current release is 0.3.2 Ceterosexual 
+current release is 0.4.0 Transgender 
 
-<img width="220" height="132" alt="image" src="https://github.com/user-attachments/assets/39ff8ce7-7aae-4a66-9879-e3d87d7032dd" />
+<img width="220" height="132" alt="image" src="https://github.com/user-attachments/assets/6be509b7-e542-4044-965a-0d4438e78275" />
+
