@@ -48,5 +48,6 @@ uses regular stuff for window moving and workspaces
 
 current release is 0.3.4 Ceterosexual
 
-<img width="220" height="132" alt="image" src="https://github.com/user-attachments/assets/6be509b7-e542-4044-965a-0d4438e78275" />
+<img width="220" height="132" alt="image" src="https://github.com/user-attachments/assets/95fb3d42-5d21-4730-87c4-2a4940ff6fb0" />
+
 
