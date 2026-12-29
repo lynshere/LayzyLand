@@ -50,7 +50,7 @@ I: ambient mode
 
 uses regular stuff for window moving and workspaces
 
-current release is 0.4.0 Transgender 
+currently working on 0.4.0 Transgender 
 
 <img width="220" height="132" alt="image" src="https://github.com/user-attachments/assets/6be509b7-e542-4044-965a-0d4438e78275" />
 
