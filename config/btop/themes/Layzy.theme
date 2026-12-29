@@ -1,0 +1,85 @@
+# Main background, empty for terminal default, need to be empty if you want transparent background
+theme[main_bg]="#1E1E2E"
+
+# Main text color
+theme[main_fg]="#CDD6F4"
+
+# Title color for boxes
+theme[title]="#CDD6F4"
+
+# Highlight color for keyboard shortcuts
+theme[hi_fg]="#cba6f7"
+
+# Background color of selected item in processes box
+theme[selected_bg]="#45475A"
+
+# Foreground color of selected item in processes box
+theme[selected_fg]="#cba6f7"
+
+# Color of inactive/disabled text
+theme[inactive_fg]="#7F849C"
+
+# Color of text appearing on top of graphs, i.e uptime and current network graph scaling
+theme[graph_text]="#F5E0DC"
+
+# Background color of the percentage meters
+theme[meter_bg]="#45475A"
+
+# Misc colors for processes box including mini cpu graphs, details memory graph and details status text
+theme[proc_misc]="#F5E0DC"
+
+# CPU, Memory, Network, Proc box outline colors
+theme[cpu_box]="#b4befe"
+theme[mem_box]="#b4befe"
+theme[net_box]="#b4befe"
+theme[proc_box]="#b4befe"
+
+# Box divider line and small boxes line color
+theme[div_line]="#585b70"
+
+# Temperature graph color
+theme[temp_start]="#94e2d5"
+theme[temp_mid]="#fab387"
+theme[temp_end]="#eba0ac"
+
+# CPU graph colors
+theme[cpu_start]="#94e2d5"
+theme[cpu_mid]="#fab387"
+theme[cpu_end]="#eba0ac"
+
+# Mem/Disk free meter
+theme[free_start]="#94e2d5"
+theme[free_mid]="#fab387"
+theme[free_end]="#eba0ac"
+
+# Mem/Disk cached meter
+theme[cached_start]="#94e2d5"
+theme[cached_mid]="#fab387"
+theme[cached_end]="#eba0ac"
+
+# Mem/Disk available meter
+theme[available_start]="#94e2d5"
+theme[available_mid]="#fab387"
+theme[available_end]="#eba0ac"
+
+# Mem/Disk used meter (Green -> Sky)
+theme[used_start]="#94e2d5"
+theme[used_mid]="#fab387"
+theme[used_end]="#89dceb"
+
+# Download graph colors (Peach -> Red)
+theme[download_start]="#94e2d5"
+theme[download_mid]="#fab387"
+theme[download_end]="#eba0ac"
+
+# Upload graph colors (Green -> Sky)
+theme[upload_start]="#94e2d5"
+theme[upload_mid]="#fab387"
+theme[upload_end]="#eba0ac"
+
+# Process box color gradient for threads, mem and cpu usage (Sapphire -> Mauve)
+theme[process_start]="#94e2d5"
+theme[process_mid]="#fab387"
+theme[process_end]="#eba0ac"
+
+# Catppuccin mocha theme, heavily alterd by Lyn
