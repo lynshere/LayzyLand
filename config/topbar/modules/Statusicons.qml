@@ -5,11 +5,11 @@ import qs.statusicons
 Rectangle {
     id: statusiconsrectangle
 
-    property var statuspopup: null
+    property var statuspopup
 
-    property alias networkhovered: networkicon.hovered
+    property string lasthoverd: ""
 
-    property alias hovered: statusiconsmousearea.containsMouse
+    property alias hovered: statusiconsmousearea.hovered
 
     anchors.left: parent.left
     anchors.verticalCenter: parent.verticalCenter
@@ -18,19 +18,15 @@ Rectangle {
     radius: height / 2
 
     implicitHeight: moduleheight
-    implicitWidth: (statusiconsrow.children.length * 44) + 8
+    implicitWidth: (statusiconsrow.children.length * 45) + 10
 
     color: Colors.layer1
 
-    MouseArea {
+    HoverHandler {
         id: statusiconsmousearea
 
-        anchors.fill: parent
-
-        hoverEnabled: true
-
-        onContainsMouseChanged: {
-            if (containsMouse) {
+        onHoveredChanged: {
+            if (hovered) {
                 statuspopup.whilstcloseing()
             }
         }
@@ -39,14 +35,25 @@ Rectangle {
     Row {
         id: statusiconsrow
 
-        spacing: 2
+        spacing: 4
         anchors.fill: parent
         anchors.leftMargin: 4
 
         Networkicon {
             id: networkicon
+        }
 
-            statuspopup: statusiconsrectangle.statuspopup
+        Outputicon {
+            id: outputicon
         }
     }
+
+    //Timer {
+    //    interval: 1000
+    //    running: true
+    //    repeat: true
+    //    onTriggered: {
+    //        console.log(lasthoverd)
+    //    }
+    //}
 }

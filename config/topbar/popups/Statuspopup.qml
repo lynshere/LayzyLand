@@ -15,7 +15,7 @@ Item {
 
     function whilstcloseing() {
         if (!statuspopup.statuspopupfullycolsed) {
-            statuspopup.statuspopupopen = true
+            statuspopup.statuspopupopen = true;
         }
     }
 
@@ -28,8 +28,8 @@ Item {
         running: statusicons.hovered && statuspopup.statuspopupfullycolsed == true
 
         onTriggered: {
-            statuspopup.statuspopupopen = true
-            statuspopupwindow.isvisible = true
+            statuspopup.statuspopupopen = true;
+            statuspopupwindow.isvisible = true;
         }
     }
 
@@ -87,7 +87,7 @@ Item {
 
             onContainsMouseChanged: {
                 if (containsMouse) {
-                    whilstcloseing()
+                    whilstcloseing();
                 }
             }
         }
@@ -101,7 +101,7 @@ Item {
             property bool statuspopupfullycolsed: height < 0.1
 
             width: 350
-            height: statuspopupopen ? 150 : 0
+            height: statuspopupopen ? 120 : 0
 
             bottomLeftRadius: 20
             bottomRightRadius: 20
@@ -115,10 +115,10 @@ Item {
                 }
             }
 
-            MouseArea{
+            MouseArea {
                 id: statuspopupmousearea
 
-                anchors{
+                anchors {
                     fill: parent
                     leftMargin: -8
                     rightMargin: -8
@@ -129,6 +129,25 @@ Item {
             }
 
             clip: true
+
+            Rectangle {
+                anchors.left: parent.left
+                anchors.top: parent.top
+
+                anchors.leftMargin: 10
+                anchors.topMargin: 10
+
+                width: 213
+                height: 100
+
+                color: Colors.layer1
+
+                radius: 15
+
+                Statuspopupcolumn {}
+            }
+
+            Statuspopupsymbol {}
         }
     }
 }

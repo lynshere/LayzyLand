@@ -14,8 +14,6 @@ Rectangle {
 
     color: Colors.layer2
 
-    required property var statuspopup
-
     property var wifiDevice: Networking.devices.values.find(device => device.type === DeviceType.Wifi)
 
     property var wifi: wifiDevice?.networks.values.find(network => network.connected) ?? null
@@ -28,6 +26,9 @@ Rectangle {
         anchors.fill: parent
 
         acceptedButtons: Qt.NoButton
+        hoverEnabled: true
+
+        onHoveredChanged: if (hovered) statusicons.lasthoverd = "networkicon"
     }
 
     Text {
@@ -67,7 +68,7 @@ Rectangle {
         font.pixelSize: 25
         font.variableAxes: {
             "FILL": 1
-                }
+        }
 
         renderType: Text.CurveRendering
         color: Colors.text

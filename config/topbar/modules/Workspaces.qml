@@ -17,7 +17,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
 
         implicitHeight: moduleheight
-        implicitWidth: Math.min(workspacerepeater.count * 38 + 14, 375)
+        implicitWidth: Math.min(workspacerepeater.count * 37 + 15, 375)
         //the math above was made by AI, I semi understand it, this is just a disclosure, this project is still human made
 
         radius: implicitHeight / 2
@@ -38,7 +38,7 @@ Item {
             anchors.leftMargin: 4
             anchors.verticalCenter: parent.verticalCenter
 
-            spacing: 5
+            spacing: 4
 
             Repeater {
                 id: workspacerepeater

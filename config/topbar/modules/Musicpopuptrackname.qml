@@ -10,7 +10,7 @@ Text {
     anchors.horizontalCenter: parent.horizontalCenter
     anchors.top: parent.top
 
-    text: Mpris.activePlayer?.trackTitle.length > 20 ? Mpris.activePlayer?.trackTitle.substring(0, 14) + "-" : Mpris.activePlayer?.trackTitle ?? 0
+    text: Mpris.activePlayer?.trackTitle.length > 14 ? Mpris.activePlayer?.trackTitle.substring(0, 14) + "-" : Mpris.activePlayer?.trackTitle ?? 0
 
     color: Colors.text
 

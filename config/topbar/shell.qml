@@ -4,6 +4,7 @@ import QtQuick.Window
 import qs.modules
 import qs.services
 import qs.popups
+import qs.test
 
 PanelWindow {
 
