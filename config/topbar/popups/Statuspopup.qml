@@ -72,7 +72,7 @@ Item {
         }
 
         implicitWidth: 366
-        implicitHeight: 166
+        implicitHeight: 136
 
         color: "transparent"
 
@@ -138,7 +138,22 @@ Item {
                 Statuspopupcolumn {}
             }
 
-            Statuspopupinfo {}
+            Rectangle {
+                anchors.right: parent.right
+                anchors.top: parent.top
+
+                anchors.rightMargin: 10
+                anchors.topMargin: 10
+
+                width: 100
+                height: 100
+
+                color: Colors.layer1
+
+                radius: 15
+
+                Statuspopupinfo {}
+            }
         }
     }
 }

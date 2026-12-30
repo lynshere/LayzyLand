@@ -11,8 +11,6 @@ Item {
     Rectangle {
         id: workspacerect
 
-        //I want to rework this part
-
         anchors.left: parent.left
         anchors.verticalCenter: parent.verticalCenter
 
@@ -25,9 +23,9 @@ Item {
         color: Colors.layer1
 
         Behavior on implicitWidth {
-            NumberAnimation {
-                duration: 250
-                easing.type: Easing.OutElastic
+            SpringAnimation {
+                spring: 10
+                damping: 0.4
             }
         }
 
@@ -57,9 +55,9 @@ Item {
                     color: modelData.focused ? Colors.accent : Colors.layer2
 
                     Behavior on implicitWidth {
-                        NumberAnimation {
-                            duration: 250
-                            easing.type: Easing.OutQuint
+                        SpringAnimation {
+                            spring: 5
+                            damping: 0.4
                         }
                     }
 
