@@ -52,7 +52,7 @@ Item {
                     implicitHeight: 22
                     radius: implicitHeight / 2
 
-                    scale: workspacemousearea.containsMouse ? 0.95 : 1
+                    scale: workspacemousearea.containsMouse ? 0.96 : 1
 
                     color: modelData.focused ? Colors.accent : Colors.layer2
 

@@ -66,7 +66,7 @@ Rectangle {
 
             spacing: Mpris.musicPlaying ? 5 : -1
 
-            scale: previousbuttonmousearea.containsMouse && !Mpris.musicPlaying || playbuttonmousearea.containsMouse && !Mpris.musicPlaying || nextbuttonmousearea.containsMouse && !Mpris.musicPlaying ? 0.95 : 1
+            scale: previousbuttonmousearea.containsMouse && !Mpris.musicPlaying || playbuttonmousearea.containsMouse && !Mpris.musicPlaying || nextbuttonmousearea.containsMouse && !Mpris.musicPlaying ? 0.96 : 1
 
             Behavior on scale {
                 SpringAnimation {
@@ -91,7 +91,7 @@ Rectangle {
                 implicitWidth: Mpris.musicPlaying ? 33 : 22
                 implicitHeight: 22
 
-                scale: previousbuttonmousearea.containsMouse && Mpris.musicPlaying ? 0.95 : 1
+                scale: previousbuttonmousearea.containsMouse && Mpris.musicPlaying ? 0.96 : 1
 
                 color: Colors.layer2
 
@@ -164,7 +164,7 @@ Rectangle {
 
                 color: Colors.layer2
 
-                scale: playbuttonmousearea.containsMouse && Mpris.musicPlaying ? 0.95 : 1
+                scale: playbuttonmousearea.containsMouse && Mpris.musicPlaying ? 0.96 : 1
 
                 Behavior on radius {
                     SpringAnimation {
@@ -213,7 +213,7 @@ Rectangle {
                 implicitWidth: Mpris.musicPlaying ? 33 : 22
                 implicitHeight: 22
 
-                scale: nextbuttonmousearea.containsMouse && Mpris.musicPlaying ? 0.95 : 1
+                scale: nextbuttonmousearea.containsMouse && Mpris.musicPlaying ? 0.96 : 1
 
                 color: Colors.layer2
 

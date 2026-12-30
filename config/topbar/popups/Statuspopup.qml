@@ -39,7 +39,7 @@ Item {
         interval: 300
         repeat: false
 
-        running: !statusicons.hovered && !statuspopupmousearea.containsMouse
+        running: !statusicons.hovered && !statuspopupmousearea.hovered
 
         onTriggered: statuspopup.statuspopupopen = false
     }
@@ -115,17 +115,8 @@ Item {
                 }
             }
 
-            MouseArea {
+            HoverHandler {
                 id: statuspopupmousearea
-
-                anchors {
-                    fill: parent
-                    leftMargin: -8
-                    rightMargin: -8
-                    bottomMargin: -8
-                }
-
-                hoverEnabled: true
             }
 
             clip: true
@@ -147,7 +138,7 @@ Item {
                 Statuspopupcolumn {}
             }
 
-            Statuspopupsymbol {}
+            Statuspopupinfo {}
         }
     }
 }

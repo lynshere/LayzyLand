@@ -37,15 +37,15 @@ Rectangle {
 
         text: {
             if (Pipewire.defaultAudioSink == null)
-                return "wifi_off";
+                return "media_output_off";
             if (!Pipewire.defaultAudioSink.ready)
-                return "monitor";
+                return "more_horiz";
             if (Pipewire.defaultAudioSink.properties["device.form-factor"] === "headphone" || Pipewire.defaultAudioSink.properties["device.form-factor"] === "headset")
                 return "headphones";
             else if (Pipewire.defaultAudioSink.properties["device.form-factor"] === "speaker")
                 return "speaker";
             else
-                return "monitor";
+                return "media_output";
         }
 
         font.family: "Material Symbols Rounded"

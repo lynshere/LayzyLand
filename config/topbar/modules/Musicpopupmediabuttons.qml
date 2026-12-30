@@ -13,7 +13,7 @@ Row {
 
     spacing: Mpris.musicPlaying ? 8 : -1
 
-    scale: previusbuttonmousearea.containsMouse && !Mpris.musicPlaying || playbuttonmousearea.containsMouse && !Mpris.musicPlaying ||nextbuttonmousearea.containsMouse && !Mpris.musicPlaying ? 0.95 : 1
+    scale: previusbuttonmousearea.containsMouse && !Mpris.musicPlaying || playbuttonmousearea.containsMouse && !Mpris.musicPlaying ||nextbuttonmousearea.containsMouse && !Mpris.musicPlaying ? 0.96 : 1
 
     Behavior on scale {
         SpringAnimation {
@@ -33,7 +33,7 @@ Row {
         implicitWidth: 60
         implicitHeight: 50
 
-        scale: previusbuttonmousearea.containsMouse && Mpris.musicPlaying ? 0.95 : 1
+        scale: previusbuttonmousearea.containsMouse && Mpris.musicPlaying ? 0.96 : 1
 
         color: Colors.layer2
 
@@ -90,7 +90,7 @@ Row {
         implicitWidth: Mpris.musicPlaying ? 90 : 50
         implicitHeight: 50
 
-        scale: playbuttonmousearea.containsMouse && Mpris.musicPlaying ? 0.95 : 1
+        scale: playbuttonmousearea.containsMouse && Mpris.musicPlaying ? 0.96 : 1
 
         color: Colors.layer2
 
@@ -150,7 +150,7 @@ Row {
         implicitWidth: 60
         implicitHeight: 50
 
-        scale: nextbuttonmousearea.containsMouse && Mpris.musicPlaying ? 0.95 : 1
+        scale: nextbuttonmousearea.containsMouse && Mpris.musicPlaying ? 0.96 : 1
 
         color: Colors.layer2
 

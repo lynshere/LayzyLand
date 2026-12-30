@@ -12,7 +12,7 @@ Item {
     anchors.bottomMargin: 5
     anchors.horizontalCenter: parent.horizontalCenter
 
-    scale: loopbuttonmousearea.containsMouse && !Mpris.musicPlaying || shufflebuttonmousearea.containsMouse && !Mpris.musicPlaying ? 0.95 : 1
+    scale: loopbuttonmousearea.containsMouse && !Mpris.musicPlaying || shufflebuttonmousearea.containsMouse && !Mpris.musicPlaying ? 0.96 : 1
 
     implicitWidth: 200
 
@@ -38,7 +38,7 @@ Item {
         implicitWidth: Mpris.activePlayer?.loopState > 0 ? 100 : 25
         implicitHeight: 25
 
-        scale: loopbuttonmousearea.containsMouse && Mpris.musicPlaying ? 0.95 : 1
+        scale: loopbuttonmousearea.containsMouse && Mpris.musicPlaying ? 0.96 : 1
 
         color: Colors.layer2
 
@@ -161,7 +161,7 @@ Item {
         implicitWidth: Mpris.activePlayer?.shuffle ? 100 : 25
         implicitHeight: 25
 
-        scale: shufflebuttonmousearea.containsMouse && Mpris.musicPlaying ? 0.95 : 1
+        scale: shufflebuttonmousearea.containsMouse && Mpris.musicPlaying ? 0.96 : 1
 
         color: Colors.layer2
 

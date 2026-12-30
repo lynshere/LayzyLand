@@ -1,5 +1,6 @@
 import Quickshell
 import Quickshell.Services.Pipewire
+import Quickshell.Widgets
 import QtQuick
 import qs.services
 
@@ -46,6 +47,17 @@ Flickable {
 
                 radius: height / 2
 
+                scale: statuscolumnmousearea.containsMouse ? 0.96 : 1
+
+                Behavior on scale {
+                    SpringAnimation {
+                        spring: 3
+                        damping: 0.4
+                    }
+                }
+
+                clip: true
+
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
                     anchors.left: parent.left
@@ -53,7 +65,7 @@ Flickable {
 
                     text: modelData.nickname.length > 14 ? modelData.nickname.substring(0, 14) + "..." : modelData.nickname
 
-                    color: modelData.name == Pipewire.defaultAudioSink.name ? Colors.accent : Colors.text
+                    color: Colors.text
 
                     font.weight: 800
                     font.family: "Sono"
@@ -76,13 +88,82 @@ Flickable {
 
                     font.family: "Material Symbols Rounded"
                     font.pixelSize: 21
-                    font.variableAxes: { "FILL": 1 }
+                    font.variableAxes: {
+                        "FILL": 1
+                    }
                     renderType: Text.CurveRendering
 
-                    color: modelData.name == Pipewire.defaultAudioSink.name ? Colors.accent : Colors.text
+                    color: Colors.text
                 }
 
+                ClippingRectangle {
+                    anchors.fill: parent
+
+                    radius: parent.radius
+
+                    color: "transparent"
+
+                    Rectangle {
+                        height: parent.height
+                        width: modelData.name == Pipewire.defaultAudioSink?.name ? parent.width : 0
+
+                        color: Colors.accent
+
+                        radius: 7
+
+                        Behavior on width {
+                            SpringAnimation {
+                                spring: 2
+                                damping: 0.4
+                            }
+                        }
+
+                        clip: true
+
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            anchors.left: parent.left
+                            anchors.leftMargin: 4
+
+                            text: modelData.nickname.length > 17 ? modelData.nickname.substring(0, 14) + "..." : modelData.nickname
+
+                            color: Colors.text_dark
+
+                            font.weight: 800
+                            font.family: "Sono"
+                            font.pointSize: 10
+                        }
+
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            anchors.left: parent.left
+                            anchors.leftMargin: 167
+
+                            text: {
+                                if (modelData.properties["device.form-factor"] === "headphone" || modelData.properties["device.form-factor"] === "headset")
+                                    return "headphones";
+                                else if (modelData.properties["device.form-factor"] === "speaker")
+                                    return "speaker";
+                                else
+                                    return "media_output";
+                            }
+
+                            font.family: "Material Symbols Rounded"
+                            font.pixelSize: 21
+                            font.variableAxes: {
+                                "FILL": 1
+                            }
+                            renderType: Text.CurveRendering
+
+                            color: Colors.text_dark
+                        }
+                    }
+                }
+
+
                 MouseArea {
+                    id: statuscolumnmousearea
+
                     anchors.fill: parent
                     onClicked: Pipewire.preferredDefaultAudioSink = modelData
                 }
